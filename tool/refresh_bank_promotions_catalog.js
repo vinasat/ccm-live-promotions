@@ -256,9 +256,13 @@ function parseMsbCardPromotions(html, baseUrl) {
 async function parseSacombankCardPromotions() {
   const apiUrl =
     'https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/_jcr_content/root/container/container/promotionlisting/promotion-content/promotionfilter_1972.sacom.promotion-filters.json?limit=100&page=1';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
   const response = await fetch(apiUrl, {
+    signal: controller.signal,
     headers: { 'User-Agent': 'Mozilla/5.0 (compatible; CCM-Live-Catalog/1.0)' },
   });
+  clearTimeout(timeout);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const payload = await response.json();
   const promotions =
@@ -519,10 +523,14 @@ async function downloadImage(id, imageUrl) {
   if (!imageUrl) return '';
   fs.mkdirSync(imageDir, { recursive: true });
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
     const response = await fetch(imageUrl, {
       redirect: 'follow',
+      signal: controller.signal,
       headers: { 'User-Agent': 'Mozilla/5.0 (compatible; CCM-Live-Catalog/1.0)' },
     });
+    clearTimeout(timeout);
     if (!response.ok) return '';
     const bytes = new Uint8Array(await response.arrayBuffer());
     if (bytes.length < 1000) return '';
