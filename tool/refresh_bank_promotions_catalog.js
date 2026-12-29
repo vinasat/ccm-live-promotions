@@ -555,7 +555,7 @@ async function main() {
   const discovered = [];
   const sourceHashes = {};
 
-  const sourceResults = await Promise.all(
+  const sourceResultsPromise = Promise.all(
     sources.map(async ([bank, sourceUrl]) => {
       try {
         const html = await fetchHtml(sourceUrl);
@@ -622,6 +622,15 @@ async function main() {
       }
     }),
   );
+  const sourceResults = await Promise.race([
+    sourceResultsPromise,
+    new Promise((resolve) =>
+      setTimeout(
+        () => resolve(sources.map(([bank]) => ({ bank, entries: [], hash: '' }))),
+        180000,
+      ),
+    ),
+  ]);
 
   for (const result of sourceResults) {
     sourceHashes[result.bank] = result.hash;
@@ -652,34 +661,21 @@ async function main() {
       entry.publishDate <= today &&
       entry.expireDate >= today,
   );
-  for (let start = 0; start < refreshableEntries.length; start += 6) {
-    const batch = refreshableEntries.slice(start, start + 6);
-    await Promise.all(
-      batch.map(async (entry) => {
-        let imageUrl = entry.imageUrl;
-        if (imageUrl) {
-          const local = await downloadImage(entry.id, imageUrl);
-          if (local) imageUrl = local;
-        }
-        if (!imageUrl) {
-          imageUrl = logoByBank[entry.bank || ''] || '';
-        }
-
-        const bank = entry.bank || '';
-        mergedById.set(entry.id, {
-          id: entry.id,
-          bank,
-          title: entry.title,
-          publishDate: entry.publishDate,
-          expireDate: entry.expireDate,
-          sourceUrl: entry.sourceUrl,
-          imageUrl,
-          category: entry.category || 'Thẻ',
-          cardNames: entry.cardNames || [`Thẻ ${bank}`],
-          status: 'active',
-        });
-      }),
-    );
+  for (const entry of refreshableEntries) {
+    const bank = entry.bank || '';
+    const imageUrl = entry.imageUrl || logoByBank[bank] || '';
+    mergedById.set(entry.id, {
+      id: entry.id,
+      bank,
+      title: entry.title,
+      publishDate: entry.publishDate,
+      expireDate: entry.expireDate,
+      sourceUrl: entry.sourceUrl,
+      imageUrl,
+      category: entry.category || 'Thẻ',
+      cardNames: entry.cardNames || [`Thẻ ${bank}`],
+      status: 'active',
+    });
   }
 
   const active = [...mergedById.values()].filter((promotion) =>
