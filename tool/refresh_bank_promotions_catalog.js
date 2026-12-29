@@ -563,50 +563,19 @@ async function main() {
           bank === 'BIDV'
             ? parseBidvPromotions(html, sourceUrl)
             : bank === 'PVcomBank'
-              ? await Promise.all(
-                  parsePvcomBankPromotions(html, sourceUrl).map(enrichEntry),
-                )
+              ? parsePvcomBankPromotions(html, sourceUrl)
               : bank === 'MSB'
-                ? await Promise.all(
-                    parseMsbCardPromotions(html, sourceUrl).map(enrichEntry),
-                  )
+                ? parseMsbCardPromotions(html, sourceUrl)
                 : bank === 'Sacombank'
                   ? await parseSacombankCardPromotions()
                   : bank === 'Vietcombank'
-                  ? await Promise.all(
-                      parseVietcombankCardPromotions(html, sourceUrl).map(
-                        enrichEntry,
-                      ),
-                    )
+                  ? parseVietcombankCardPromotions(html, sourceUrl)
                   : bank === 'VIB'
-                  ? await Promise.all(
-                      parseVibCardPromotions(html, sourceUrl).map(enrichEntry),
-                    )
+                  ? parseVibCardPromotions(html, sourceUrl)
                   : bank === 'Techcombank'
-                  ? (
-                      await Promise.all(
-                        parseTechcombankCreditCardPromotions(html, sourceUrl).map(
-                          async (entry) => {
-                            try {
-                              const detailHtml = await fetchHtml(entry.sourceUrl);
-                              if (
-                                !/Thẻ tín dụng/i.test(detailHtml) ||
-                                /Thẻ thanh toán/i.test(detailHtml)
-                              ) {
-                                return null;
-                              }
-                            } catch (_) {
-                              return null;
-                            }
-                            return enrichEntry(entry);
-                          },
-                        ),
-                      )
-                    ).filter((entry) => entry)
+                  ? parseTechcombankCreditCardPromotions(html, sourceUrl)
               : bank === 'UOB'
-                ? await Promise.all(
-                      parseUobCardPromotions(html, sourceUrl).map(enrichEntry),
-                    )
+                ? parseUobCardPromotions(html, sourceUrl)
               : parseGenericPromotions(bank, html, sourceUrl);
         return {
           bank,
@@ -627,7 +596,7 @@ async function main() {
     new Promise((resolve) =>
       setTimeout(
         () => resolve(sources.map(([bank]) => ({ bank, entries: [], hash: '' }))),
-        180000,
+        45000,
       ),
     ),
   ]);
