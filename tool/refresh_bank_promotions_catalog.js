@@ -603,7 +603,12 @@ async function main() {
 
   for (const result of sourceResults) {
     sourceHashes[result.bank] = result.hash;
-    discovered.push(...result.entries);
+    discovered.push(
+      ...result.entries.map((entry) => ({
+        ...entry,
+        bank: entry.bank || result.bank,
+      })),
+    );
   }
 
   if (discovered.length === 0) {
@@ -625,10 +630,9 @@ async function main() {
 
   const refreshableEntries = discovered.filter(
     (entry) =>
-      entry.publishDate &&
-      entry.expireDate &&
-      entry.publishDate <= today &&
-      entry.expireDate >= today,
+      (!entry.publishDate && !entry.expireDate) ||
+      ((!entry.publishDate || entry.publishDate <= today) &&
+        (!entry.expireDate || entry.expireDate >= today)),
   );
   for (const entry of refreshableEntries) {
     const bank = entry.bank || '';
@@ -648,10 +652,9 @@ async function main() {
   }
 
   const active = [...mergedById.values()].filter((promotion) =>
-    promotion.publishDate &&
-    promotion.expireDate &&
-    promotion.publishDate <= today &&
-    promotion.expireDate >= today,
+    (!promotion.publishDate && !promotion.expireDate) ||
+    ((!promotion.publishDate || promotion.publishDate <= today) &&
+      (!promotion.expireDate || promotion.expireDate >= today)),
   );
   const grouped = new Map();
   for (const promotion of active) {
