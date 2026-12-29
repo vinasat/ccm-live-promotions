@@ -1,0 +1,27 @@
+name: Update bank promotions catalog
+
+on:
+  schedule:
+    - cron: "17 0 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Refresh verified promotion sources
+        run: node tool/refresh_bank_promotions_catalog.js
+      - name: Commit catalog update
+        run: |
+          git config user.name "CCM Catalog Publisher"
+          git config user.email "catalog@ccm-live.local"
+          git add bank_promotions.json assets/images/promotions
+          git diff --cached --quiet || git commit -m "Update bank promotions catalog"
+          git push

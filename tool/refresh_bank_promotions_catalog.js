@@ -1,0 +1,706 @@
+const fs = require('fs');
+const path = require('path');
+
+const catalogPath = 'bank_promotions.json';
+const imageDir = 'assets/images/promotions';
+const rawBaseUrl =
+  'https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/';
+
+const sources = [
+  ['BIDV', 'https://bidv.com.vn/vn/ca-nhan/khuyen-mai/khuyen-mai-the/'],
+  ['Vietcombank', 'https://www.vietcombank.com.vn/vi-VN/KHCN/Truy-cap-nhanh/KHCN---Danh-sach-uu-dai'],
+  ['VPBank', 'https://www.vpbank.com.vn/uu-dai'],
+  ['MSB', 'https://www.msb.com.vn/ve-chung-toi/tin-tuc-va-su-kien/uu-dai/'],
+  ['VIB', 'https://www.vib.com.vn/vn/promotion/'],
+  ['Sacombank', 'https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn.html'],
+  ['UOB', 'https://www.uob.com.vn/personal/promotions/cards/experiences-you-love.page'],
+  ['Techcombank', 'https://techcombank.com/khach-hang-ca-nhan/uu-dai'],
+  ['SeABank', 'https://seaoffers.seabank.com.vn/'],
+  ['PVcomBank', 'https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac'],
+];
+
+const logoByBank = {
+  BIDV: `${rawBaseUrl}assets/icons/banks/bidv.png`,
+  Vietcombank: `${rawBaseUrl}assets/icons/banks/vcb.png`,
+  MB: `${rawBaseUrl}assets/icons/banks/mb.png`,
+  VPBank: `${rawBaseUrl}assets/icons/banks/vpb.png`,
+  MSB: `${rawBaseUrl}assets/icons/banks/msb.png`,
+  VIB: `${rawBaseUrl}assets/icons/banks/vib.png`,
+  Sacombank: `${rawBaseUrl}assets/icons/banks/stb.png`,
+  UOB: `${rawBaseUrl}assets/icons/banks/uob.png`,
+  Techcombank: `${rawBaseUrl}assets/icons/banks/tcb.png`,
+  SeABank: `${rawBaseUrl}assets/icons/banks/seab.png`,
+  PVcomBank: `${rawBaseUrl}assets/icons/banks/pvcb.png`,
+};
+
+function slug(value) {
+  return String(value)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 80);
+}
+
+function decodeHtml(value) {
+  return String(value || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#039;|&apos;/gi, "'")
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function absoluteUrl(base, value) {
+  try {
+    return new URL(value, base).toString();
+  } catch (_) {
+    return value;
+  }
+}
+
+async function fetchHtml(url) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(url, {
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; CCM-Live-Catalog/1.0)',
+        Accept: 'text/html,*/*',
+      },
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.text();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function metaContent(html, property) {
+  let match = html.match(
+    new RegExp(
+      `<meta[^>]+(?:property|name)=["']${property}["'][^>]+content=["']([^"']+)["']`,
+      'i',
+    ),
+  );
+  if (!match) {
+    match = html.match(
+      new RegExp(
+        `<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${property}["']`,
+        'i',
+      ),
+    );
+  }
+  return match ? decodeHtml(match[1]) : '';
+}
+
+function dateMatches(text) {
+  const matches = [];
+  const re = /(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/g;
+  let match;
+  while ((match = re.exec(text))) {
+    const day = match[1].padStart(2, '0');
+    const month = match[2].padStart(2, '0');
+    matches.push(`${match[3]}-${month}-${day}`);
+  }
+  return matches;
+}
+
+function inferDates(html, fallbackPublishDate = '') {
+  const text = decodeHtml(html);
+  const isoDates = [...text.matchAll(/(\d{4}-\d{2}-\d{2})/g)].map(
+    (match) => match[1],
+  );
+  const slashDates = dateMatches(text);
+  const dates = [...new Set([...isoDates, ...slashDates])].sort();
+  if (dates.length >= 2) {
+    return {
+      publishDate: fallbackPublishDate || dates[0],
+      expireDate: dates[dates.length - 1],
+    };
+  }
+  if (dates.length === 1) {
+    return {
+      publishDate: fallbackPublishDate,
+      expireDate: dates[0],
+    };
+  }
+  return { publishDate: fallbackPublishDate, expireDate: '' };
+}
+
+function parseBidvPromotions(html, baseUrl) {
+  const entries = [];
+  const re =
+    /\{\s*id:\s*['"]([^'"]+)['"][\s\S]*?path:\s*['"]([^'"]+)['"][\s\S]*?avatar:\s*['"]([^'"]+)['"][\s\S]*?category:\s*['"]([^'"]+)['"][\s\S]*?title:\s*['"]([^'"]+)['"][\s\S]*?publish_date:\s*['"]([^'"]+)['"][\s\S]*?expire_date:\s*['"]([^'"]+)['"]\s*\}/gi;
+  for (const match of html.matchAll(re)) {
+    const [, id, promotionPath, avatar, , title, publishDate, expireDate] =
+      match;
+    const toIso = (value) => {
+      const matchDate = String(value).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (!matchDate) return '';
+      return `${matchDate[3]}-${matchDate[2].padStart(2, '0')}-${matchDate[1].padStart(2, '0')}`;
+    };
+    entries.push({
+      id,
+      title: decodeHtml(title),
+      publishDate: toIso(publishDate),
+      expireDate: toIso(expireDate),
+      sourceUrl: absoluteUrl(baseUrl, promotionPath),
+      imageUrl: absoluteUrl(baseUrl, decodeHtml(avatar).replace(/&amp;/gi, '&')),
+    });
+  }
+  return entries;
+}
+
+function parsePvcomBankPromotions(html, baseUrl) {
+  const entries = [];
+  const seen = new Set();
+  const listStart = html.toLowerCase().indexOf('danh sách ưu đãi');
+  const listHtml = listStart >= 0 ? html.slice(listStart) : html;
+  const re = /<a\b[^>]*href=["']([^"'#]+\/uu-dai-khac\/[^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const match of listHtml.matchAll(re)) {
+    const sourceUrl = absoluteUrl(baseUrl, match[1]);
+    const inner = match[2];
+    const srcAlt = inner.match(
+      /<img\b[^>]*src=["']([^"']+)["'][^>]*alt=["']([^"']+)["']/i,
+    );
+    const altSrc = inner.match(
+      /<img\b[^>]*alt=["']([^"']+)["'][^>]*src=["']([^"']+)["']/i,
+    );
+    let imageUrl = '';
+    let title = '';
+    if (srcAlt) {
+      imageUrl = srcAlt[1] || '';
+      title = srcAlt[2] || '';
+    } else if (altSrc) {
+      title = altSrc[1] || '';
+      imageUrl = altSrc[2] || '';
+    }
+    title = decodeHtml(title || inner);
+    if (
+      !sourceUrl.includes('/khuyen-mai/uu-dai-khac/') ||
+      title.length < 14 ||
+      seen.has(sourceUrl)
+    ) {
+      continue;
+    }
+    seen.add(sourceUrl);
+    entries.push({
+      id: `pvcb-${slug(title)}-${entries.length + 1}`,
+      title,
+      publishDate: '',
+      expireDate: '',
+      sourceUrl,
+      imageUrl,
+    });
+  }
+
+  return [...entries].filter(
+    (entry) =>
+      entry.title &&
+      entry.sourceUrl &&
+      entry.sourceUrl.includes('/uu-dai-khac/'),
+  );
+}
+
+function parseMsbCardPromotions(html, baseUrl) {
+  const entries = [];
+  const seen = new Set();
+  const marker = 'data-subcategory="590"';
+  const start = html.indexOf(marker);
+  if (start < 0) return entries;
+  const nextStart = html.indexOf('data-subcategory=', start + marker.length);
+  const section = nextStart >= 0
+    ? html.slice(start, nextStart)
+    : html.slice(start);
+  const re =
+    /<a\b[^>]*href=["']([^"'#]+\/uu-dai\/[^"'#]+\/)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const match of section.matchAll(re)) {
+    const sourceUrl = absoluteUrl(baseUrl, match[1]);
+    const inner = match[2];
+    const titleMatch =
+      inner.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i) ||
+      inner.match(/<img\b[^>]*alt=["']([^"']+)["']/i);
+    const title = decodeHtml(titleMatch ? titleMatch[1] : inner);
+    const imageMatch = inner.match(
+      /<img\b[^>]*(?:src|data-src)=["']([^"']+)["'][^>]*>/i,
+    );
+    if (
+      title.length < 14 ||
+      seen.has(sourceUrl) ||
+      !sourceUrl.includes('/uu-dai/')
+    ) {
+      continue;
+    }
+    seen.add(sourceUrl);
+    entries.push({
+      id: `msb-${slug(title)}-${entries.length + 1}`,
+      title,
+      publishDate: '',
+      expireDate: '',
+      sourceUrl,
+      imageUrl: imageMatch
+        ? absoluteUrl(baseUrl, imageMatch[1])
+        : '',
+    });
+  }
+  return entries;
+}
+
+async function parseSacombankCardPromotions() {
+  const apiUrl =
+    'https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/_jcr_content/root/container/container/promotionlisting/promotion-content/promotionfilter_1972.sacom.promotion-filters.json?limit=100&page=1';
+  const response = await fetch(apiUrl, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; CCM-Live-Catalog/1.0)' },
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const payload = await response.json();
+  const promotions =
+    payload?.data?.promotionDetails ||
+    payload?.promotionDetails ||
+    [];
+  const entries = [];
+  const seen = new Set();
+  for (const promotion of promotions) {
+    const tags = promotion.tags || [];
+    if (!tags.includes('sacombank:khuyen-mai/khcn/the')) continue;
+    const title = decodeHtml(promotion.title?.text || promotion.alt || '');
+    const link = promotion.link || '';
+    if (!title || !link) continue;
+    if (
+      /(mở tài khoản|tài khoản hộ kinh doanh|vay mua|tiết kiệm|bảo hiểm|kiều hối)/i.test(
+        title,
+      )
+    ) {
+      continue;
+    }
+    const sourceUrl = absoluteUrl(
+      'https://www.sacombank.com.vn',
+      link,
+    );
+    if (seen.has(sourceUrl)) continue;
+    seen.add(sourceUrl);
+    const toIso = (value) => {
+      const match = String(value || '').match(
+        /^(\d{1,2})\/(\d{1,2})\/(\d{4})/,
+      );
+      return match
+        ? `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`
+        : '';
+    };
+    entries.push({
+      id: `sac-${slug(title)}-${entries.length + 1}`,
+      title,
+      publishDate: toIso(promotion.displayStartDate),
+      expireDate: toIso(promotion.displayEndDate),
+      sourceUrl,
+      imageUrl: promotion.thumbnail
+        ? absoluteUrl(
+            'https://www.sacombank.com.vn',
+            promotion.thumbnail,
+          )
+        : '',
+    });
+  }
+  return entries;
+}
+
+function parseVietcombankCardPromotions(html, baseUrl) {
+  const entries = [];
+  const seen = new Set();
+  const re =
+    /<a\b[^>]*href=["']([^"'#]+KHCN---Danh-sach-uu-dai[^"'#]*)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const match of html.matchAll(re)) {
+    const sourceUrl = absoluteUrl(baseUrl, match[1]);
+    const inner = match[2];
+    const titleMatch =
+      inner.match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i) ||
+      inner.match(/<img\b[^>]*alt=["']([^"']+)["']/i);
+    const title = decodeHtml(titleMatch ? titleMatch[1] : inner);
+    const imageMatch = inner.match(
+      /<img\b[^>]*(?:src|data-src)=["']([^"']+)["'][^>]*>/i,
+    );
+    if (
+      title.length < 14 ||
+      seen.has(sourceUrl) ||
+      /Danh-sach-uu-dai\/?$/.test(sourceUrl)
+    ) {
+      continue;
+    }
+    seen.add(sourceUrl);
+    entries.push({
+      id: `vcb-${slug(title)}-${entries.length + 1}`,
+      title,
+      publishDate: '',
+      expireDate: '',
+      sourceUrl,
+      imageUrl: imageMatch
+        ? absoluteUrl(baseUrl, imageMatch[1])
+        : '',
+    });
+  }
+  return entries;
+}
+
+function parseVibCardPromotions(html, baseUrl) {
+  const entries = [];
+  const seen = new Set();
+  const re =
+    /<a\b[^>]*href=["']([^"'#]*(?:\/vn\/promotion\/details\/|\/vn\/promotion\/[^"'#]*detail\?)[^"'#]*)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const match of html.matchAll(re)) {
+    const sourceUrl = absoluteUrl(baseUrl, match[1]);
+    const inner = match[2];
+    const titleMatch =
+      inner.match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i) ||
+      inner.match(/<img\b[^>]*alt=["']([^"']+)["']/i);
+    const title = decodeHtml(titleMatch ? titleMatch[1] : inner);
+    const imageMatch = inner.match(
+      /<img\b[^>]*(?:src|data-src)=["']([^"']+)["'][^>]*>/i,
+    );
+    if (
+      title.length < 14 ||
+      seen.has(sourceUrl) ||
+      !/(thẻ|card)/i.test(`${title} ${inner}`)
+    ) {
+      continue;
+    }
+    seen.add(sourceUrl);
+    entries.push({
+      id: `vib-${slug(title)}-${entries.length + 1}`,
+      title,
+      publishDate: '',
+      expireDate: '',
+      sourceUrl,
+      imageUrl: imageMatch
+        ? absoluteUrl(baseUrl, imageMatch[1])
+        : '',
+    });
+  }
+  return entries;
+}
+
+function parseTechcombankCreditCardPromotions(html, baseUrl) {
+  const entries = [];
+  const seen = new Set();
+  const re =
+    /<a\b[^>]*href=["']([^"'#]+\/khach-hang-ca-nhan\/uu-dai\/[^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const match of html.matchAll(re)) {
+    const sourceUrl = absoluteUrl(baseUrl, match[1]);
+    const inner = match[2];
+    const titleMatch =
+      inner.match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i) ||
+      inner.match(/<img\b[^>]*alt=["']([^"']+)["']/i);
+    const title = decodeHtml(titleMatch ? titleMatch[1] : inner);
+    const imageMatch = inner.match(
+      /<img\b[^>]*(?:src|data-src)=["']([^"']+)["'][^>]*>/i,
+    );
+    if (
+      title.length < 14 ||
+      seen.has(sourceUrl) ||
+      !/(thẻ|visa|credit|trả góp|upoint)/i.test(title)
+    ) {
+      continue;
+    }
+    seen.add(sourceUrl);
+    entries.push({
+      id: `tcb-${slug(title)}-${entries.length + 1}`,
+      title,
+      publishDate: '',
+      expireDate: '',
+      sourceUrl,
+      imageUrl: imageMatch
+        ? absoluteUrl(baseUrl, imageMatch[1])
+        : '',
+    });
+  }
+  return entries;
+}
+
+function parseUobCardPromotions(html, baseUrl) {
+  const entries = [];
+  const seen = new Set();
+  const re =
+    /<img\b[^>]*src=["']([^"']+)["'][^>]*alt=["']([^"']*)["'][^>]*>[\s\S]{0,1200}?<h[12]\b[^>]*>([\s\S]*?)<\/h[1-2]>/gi;
+  for (const match of html.matchAll(re)) {
+    const imageUrl = absoluteUrl(baseUrl, match[1]);
+    const title = decodeHtml(match[3] || match[2]);
+    if (
+      title.length < 14 ||
+      seen.has(title) ||
+      /chương trình đã kết thúc|đổi quà|quay lại|tiếp theo/i.test(title)
+    ) {
+      continue;
+    }
+    const headingStart = match.index;
+    const following = html.slice(
+      headingStart,
+      Math.min(html.length, headingStart + 1800),
+    );
+    const linkMatch = following.match(
+      /<a\b[^>]*href=["']([^"'#]+)["']/i,
+    );
+    if (!linkMatch) continue;
+    const sourceUrl = absoluteUrl(baseUrl, linkMatch[1]);
+    seen.add(title);
+    entries.push({
+      id: `uob-${slug(title)}-${entries.length + 1}`,
+      title,
+      publishDate: '',
+      expireDate: '',
+      sourceUrl,
+      imageUrl,
+    });
+  }
+  return entries;
+}
+
+function parseGenericPromotions(bank, html, baseUrl) {
+  const entries = [];
+  const seen = new Set();
+  const re = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  for (const match of html.matchAll(re)) {
+    const sourceUrl = absoluteUrl(baseUrl, match[1]);
+    const inner = match[2];
+    const title = decodeHtml(inner);
+    if (
+      title.length < 14 ||
+      seen.has(sourceUrl) ||
+      !/(ưu đãi|khuyến|giảm|hoàn|tặng|voucher|cashback|deal|promotion)/i.test(
+        title,
+      )
+    ) {
+      continue;
+    }
+    seen.add(sourceUrl);
+    const imageMatch = inner.match(
+      /<img\b[^>]*(?:src|data-src)=["']([^"']+)["'][^>]*>/i,
+    );
+    entries.push({
+      id: `${slug(bank)}-${slug(title)}-${entries.length + 1}`,
+      title,
+      publishDate: '',
+      expireDate: '',
+      sourceUrl,
+      imageUrl: imageMatch
+        ? absoluteUrl(baseUrl, imageMatch[1])
+        : '',
+    });
+  }
+  return entries;
+}
+
+async function enrichEntry(entry) {
+  try {
+    const html = await fetchHtml(entry.sourceUrl);
+    const ogTitle = metaContent(html, 'og:title');
+    const ogImage = metaContent(html, 'og:image');
+    const dates = inferDates(html, entry.publishDate);
+    return {
+      ...entry,
+      title: ogTitle || entry.title,
+      publishDate: dates.publishDate || entry.publishDate,
+      expireDate: dates.expireDate || entry.expireDate,
+      imageUrl: ogImage
+        ? absoluteUrl(entry.sourceUrl, ogImage)
+        : entry.imageUrl,
+    };
+  } catch (_) {
+    return entry;
+  }
+}
+
+async function downloadImage(id, imageUrl) {
+  if (!imageUrl) return '';
+  fs.mkdirSync(imageDir, { recursive: true });
+  try {
+    const response = await fetch(imageUrl, {
+      redirect: 'follow',
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; CCM-Live-Catalog/1.0)' },
+    });
+    if (!response.ok) return '';
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.length < 1000) return '';
+    const type = response.headers.get('content-type') || '';
+    const ext = type.includes('png')
+      ? '.png'
+      : type.includes('webp')
+        ? '.webp'
+        : '.jpg';
+    const file = path.join(imageDir, `${slug(id)}${ext}`).replace(/\\/g, '/');
+    fs.writeFileSync(file, bytes);
+    return `${rawBaseUrl}${file.replace(/\\/g, '/')}`;
+  } catch (_) {
+    return '';
+  }
+}
+
+async function main() {
+  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  const discovered = [];
+  const sourceHashes = {};
+
+  const sourceResults = await Promise.all(
+    sources.map(async ([bank, sourceUrl]) => {
+      try {
+        const html = await fetchHtml(sourceUrl);
+        const entries =
+          bank === 'BIDV'
+            ? parseBidvPromotions(html, sourceUrl)
+            : bank === 'PVcomBank'
+              ? await Promise.all(
+                  parsePvcomBankPromotions(html, sourceUrl).map(enrichEntry),
+                )
+              : bank === 'MSB'
+                ? await Promise.all(
+                    parseMsbCardPromotions(html, sourceUrl).map(enrichEntry),
+                  )
+                : bank === 'Sacombank'
+                  ? await parseSacombankCardPromotions()
+                  : bank === 'Vietcombank'
+                  ? await Promise.all(
+                      parseVietcombankCardPromotions(html, sourceUrl).map(
+                        enrichEntry,
+                      ),
+                    )
+                  : bank === 'VIB'
+                  ? await Promise.all(
+                      parseVibCardPromotions(html, sourceUrl).map(enrichEntry),
+                    )
+                  : bank === 'Techcombank'
+                  ? (
+                      await Promise.all(
+                        parseTechcombankCreditCardPromotions(html, sourceUrl).map(
+                          async (entry) => {
+                            try {
+                              const detailHtml = await fetchHtml(entry.sourceUrl);
+                              if (
+                                !/Thẻ tín dụng/i.test(detailHtml) ||
+                                /Thẻ thanh toán/i.test(detailHtml)
+                              ) {
+                                return null;
+                              }
+                            } catch (_) {
+                              return null;
+                            }
+                            return enrichEntry(entry);
+                          },
+                        ),
+                      )
+                    ).filter((entry) => entry)
+              : bank === 'UOB'
+                ? await Promise.all(
+                      parseUobCardPromotions(html, sourceUrl).map(enrichEntry),
+                    )
+              : parseGenericPromotions(bank, html, sourceUrl);
+        return {
+          bank,
+          entries: entries.slice(0, 5),
+          hash: require('crypto')
+            .createHash('sha256')
+            .update(html)
+            .digest('hex')
+            .slice(0, 16),
+        };
+      } catch (_) {
+        return { bank, entries: [], hash: '' };
+      }
+    }),
+  );
+
+  for (const result of sourceResults) {
+    sourceHashes[result.bank] = result.hash;
+    discovered.push(...result.entries);
+  }
+
+  if (discovered.length === 0) {
+    console.log(
+      JSON.stringify(
+        {
+          changed: false,
+          total: (catalog.promotions || []).length,
+          reason: 'No verified promotion entries discovered',
+        },
+        null,
+        2,
+      ),
+    );
+    return;
+  }
+
+  const mergedById = new Map();
+
+  for (const entry of discovered) {
+    if (!entry.publishDate || !entry.expireDate) continue;
+    if (entry.publishDate > today || entry.expireDate < today) continue;
+
+    let imageUrl = entry.imageUrl;
+    if (imageUrl) {
+      const local = await downloadImage(entry.id, imageUrl);
+      if (local) imageUrl = local;
+    }
+    if (!imageUrl) {
+      imageUrl = logoByBank[entry.bank || ''] || '';
+    }
+
+    const bank = entry.bank || '';
+    mergedById.set(entry.id, {
+      id: entry.id,
+      bank,
+      title: entry.title,
+      publishDate: entry.publishDate,
+      expireDate: entry.expireDate,
+      sourceUrl: entry.sourceUrl,
+      imageUrl,
+      category: entry.category || 'Thẻ',
+      cardNames: entry.cardNames || [`Thẻ ${bank}`],
+      status: 'active',
+    });
+  }
+
+  const active = [...mergedById.values()].filter((promotion) =>
+    promotion.publishDate &&
+    promotion.expireDate &&
+    promotion.publishDate <= today &&
+    promotion.expireDate >= today,
+  );
+  const grouped = new Map();
+  for (const promotion of active) {
+    if (!grouped.has(promotion.bank)) grouped.set(promotion.bank, []);
+    const list = grouped.get(promotion.bank);
+    if (list.length < 5) list.push(promotion);
+  }
+  for (const list of grouped.values()) {
+    list.sort((a, b) =>
+      b.publishDate.localeCompare(a.publishDate),
+    );
+  }
+  const normalized = [...grouped.values()].flat().sort((a, b) =>
+    a.bank.localeCompare(b.bank, 'vi') ||
+    b.publishDate.localeCompare(a.publishDate),
+  );
+
+  catalog.promotions = normalized;
+  catalog.remoteCatalogUrl =
+    'https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/bank_promotions.json';
+  catalog.sourceHashes = sourceHashes;
+  catalog.updatedAt = new Date().toISOString();
+  catalog.version = (catalog.version || 0) + 1;
+  fs.writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
+
+  const counts = {};
+  for (const promotion of normalized) {
+    counts[promotion.bank] = (counts[promotion.bank] || 0) + 1;
+  }
+  console.log(JSON.stringify({ total: normalized.length, counts }, null, 2));
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
