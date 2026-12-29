@@ -1,6 +1,6 @@
 {
-  "version": 35,
-  "updatedAt": "2026-12-29T13:41:04.996Z",
+  "version": 36,
+  "updatedAt": "2026-12-29T13:49:51.438Z",
   "remoteCatalogUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/bank_promotions.json",
   "promotions": [
     {
@@ -234,7 +234,7 @@
       "publishDate": "",
       "expireDate": "",
       "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/mua-sam/tu-do-thanh-toan-cung-google-pay-nhan-ngay-50000-dongthe",
-      "imageUrl": "/upload/images/promotions/ZWS8hVdKQYusymJV--thumb.png",
+      "imageUrl": "https://www.pvcombank.com.vn/upload/images/promotions/ZWS8hVdKQYusymJV--thumb.png",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ PVcomBank"
@@ -248,7 +248,7 @@
       "publishDate": "",
       "expireDate": "",
       "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-danh-cho-khach-hang-thanh-toan-hoa-don-tien-nuoc",
-      "imageUrl": "/upload/images/promotions/fLiNM6OxeRrFZpr1--thumb.png",
+      "imageUrl": "https://www.pvcombank.com.vn/upload/images/promotions/fLiNM6OxeRrFZpr1--thumb.png",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ PVcomBank"
@@ -262,7 +262,7 @@
       "publishDate": "",
       "expireDate": "",
       "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-danh-cho-dai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y",
-      "imageUrl": "/upload/images/promotions/zmG4HK8u2o5nUuOB--thumb.jpg",
+      "imageUrl": "https://www.pvcombank.com.vn/upload/images/promotions/zmG4HK8u2o5nUuOB--thumb.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ PVcomBank"
@@ -276,7 +276,7 @@
       "publishDate": "",
       "expireDate": "",
       "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-khach-hang-thanh-toan-hoa-don-evn",
-      "imageUrl": "/upload/images/promotions/4NprkBGuKlngCPWL--thumb.png",
+      "imageUrl": "https://www.pvcombank.com.vn/upload/images/promotions/4NprkBGuKlngCPWL--thumb.png",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ PVcomBank"
@@ -290,7 +290,7 @@
       "publishDate": "",
       "expireDate": "",
       "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/mua-sam/nhan-tien-bao-lien-loa-tingting-mien-phi",
-      "imageUrl": "/upload/images/promotions/6oET8xgHQenZknYS--thumb.jpg",
+      "imageUrl": "https://www.pvcombank.com.vn/upload/images/promotions/6oET8xgHQenZknYS--thumb.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ PVcomBank"
@@ -720,28 +720,28 @@
   ],
   "sourceHashes": {
     "BIDV": "",
-    "Vietcombank": "e17d164c57605942",
+    "Vietcombank": "87c961f5889926c1",
     "VietinBank": "",
-    "Agribank": "6b076cde2664dbfd",
+    "Agribank": "50d4b16cdf4b878d",
     "MB": "",
     "MBV": "",
     "ACB": "ed4e122ac807bc8e",
     "VPBank": "8142a6dd25c2cc8b",
     "TPBank": "",
-    "MSB": "978d5fe8473e9d30",
+    "MSB": "a14ff9d4ba916362",
     "HDBank": "",
     "SHB": "",
-    "OCB": "c7ebe98a878009b9",
+    "OCB": "d59ff71c91eb6635",
     "LienVietPostBank": "",
     "VIB": "49df7126c932df65",
     "Sacombank": "803783a30c403ca2",
     "UOB": "29b4602a2bae5cc5",
     "Techcombank": "29cb259455b68269",
-    "SeABank": "281e9d45eca2165c",
+    "SeABank": "",
     "Eximbank": "",
-    "Nam A Bank": "384a4a62b591ee6c",
+    "Nam A Bank": "fc378cb573d000e2",
     "Bac A Bank": "",
-    "PVcomBank": "e5176eb8af5c51be",
+    "PVcomBank": "6777a44237b44441",
     "Standard Chartered": "",
     "ABBank": "",
     "Shinhan": "",
