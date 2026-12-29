@@ -22,6 +22,6 @@ jobs:
         run: |
           git config user.name "CCM Catalog Publisher"
           git config user.email "catalog@ccm-live.local"
-          git add bank_promotions.json assets/images/promotions
+          git add bank_promotions.json assets/images
           git diff --cached --quiet || git commit -m "Update bank promotions catalog"
           git push

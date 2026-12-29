@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const catalogPath = 'bank_promotions.json';
-const imageDir = 'assets/images/promotions';
+const imageDir = 'assets/images';
 const rawBaseUrl =
   'https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/';
 
@@ -542,6 +542,8 @@ async function downloadImage(id, imageUrl) {
 
 async function main() {
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  const now = new Date();
+  const today = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`;
   const discovered = [];
   const sourceHashes = {};
 
