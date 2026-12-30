@@ -611,13 +611,13 @@ async function main() {
     );
   }
 
-  if (discovered.length === 0) {
+  if (discovered.length < 10) {
     console.log(
       JSON.stringify(
         {
           changed: false,
           total: (catalog.promotions || []).length,
-          reason: 'No verified promotion entries discovered',
+          reason: 'Insufficient verified promotion entries discovered',
         },
         null,
         2,
