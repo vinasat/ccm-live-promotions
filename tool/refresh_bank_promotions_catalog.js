@@ -567,7 +567,22 @@ async function downloadImage(id, imageUrl) {
 }
 
 async function main() {
-  const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
+  const catalogBuffer = fs.readFileSync(catalogPath);
+  let catalogText;
+  if (catalogBuffer.length >= 2 &&
+      catalogBuffer[0] === 0xff &&
+      catalogBuffer[1] === 0xfe) {
+    catalogText = catalogBuffer.toString('utf16le');
+  } else if (catalogBuffer.length >= 2 &&
+      catalogBuffer[0] === 0xfe &&
+      catalogBuffer[1] === 0xff) {
+    catalogText = catalogBuffer.swap16().toString('utf16le');
+  } else {
+    catalogText = catalogBuffer.toString('utf8');
+  }
+  const catalog = JSON.parse(
+    catalogText.replace(/^\uFEFF/, '').replace(/\0/g, ''),
+  );
   const now = new Date();
   const today = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`;
   const discovered = [];
