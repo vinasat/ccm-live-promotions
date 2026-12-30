@@ -659,7 +659,12 @@ async function main() {
   );
   for (const entry of refreshableEntries) {
     const bank = entry.bank || '';
-    const imageUrl = entry.imageUrl || logoByBank[bank] || '';
+    let imageUrl = entry.imageUrl || logoByBank[bank] || '';
+    if (imageUrl.startsWith('/')) {
+      try {
+        imageUrl = new URL(imageUrl, entry.sourceUrl).toString();
+      } catch (_) {}
+    }
     mergedById.set(entry.id, {
       id: entry.id,
       bank,
