@@ -96,8 +96,9 @@ function absoluteUrl(base, value) {
   } catch (_) {
     return value;
   }
+}
 
-  function isCardPromotion(entry) {
+function isCardPromotion(entry) {
     const combined =
       `${entry.title || ''} ${entry.sourceUrl || ''} ${entry.category || ''}`.toLowerCase();
     const hasCardMarker =
@@ -113,7 +114,110 @@ function absoluteUrl(base, value) {
       return false;
     }
     return hasCardMarker;
-  }
+}
+
+function cardPromotionSeeds() {
+    return [
+      {
+        id: 'acb-tin-dung-moi-q4-2026',
+        bank: 'ACB',
+        title: 'Ưu đãi mở thẻ tín dụng ACB quý 4-2026',
+        publishDate: '2026-09-07',
+        expireDate: '2026-12-31',
+        sourceUrl: 'https://acb.com.vn/uu-dai-the/mo-the-tin-dung-moi-tich-luy-x3-diem-acb-rewards',
+        imageUrl: '',
+      },
+      {
+        id: 'ocb-the-tin-dung-mua-he-2026',
+        bank: 'OCB',
+        title: 'Miễn phí thường niên và ưu đãi thẻ tín dụng OCB mùa hè',
+        publishDate: '2026-04-23',
+        expireDate: '2026-12-31',
+        sourceUrl: 'https://www.ocb.com.vn/vi/ca-nhan/the/chuong-trinh-khuyen-mai/mien-phi-thuong-nien-va-loat-uu-dai-mua-he-danh-rieng-cho-chu-the-tin-dung-ocb',
+        imageUrl: '',
+      },
+      {
+        id: 'hdbank-mo-the-qua-ve-tay',
+        bank: 'HDBank',
+        title: 'Mở thẻ tín dụng HDBank - quà về tay',
+        publishDate: '2026-09-01',
+        expireDate: '2026-12-15',
+        sourceUrl: 'https://hdbank.com.vn/vi/personal/promotion/detail/the/mo-the-ngay-qua-ve-tay',
+        imageUrl: '',
+      },
+      {
+        id: 'hdbank-jcb-ultimate-2026',
+        bank: 'HDBank',
+        title: 'Thẻ HDBank JCB Ultimate ưu đãi đến 30%',
+        publishDate: '2026-05-31',
+        expireDate: '2027-05-31',
+        sourceUrl: 'https://hdbank.com.vn/vi/personal/promotion/detail/the/the-hdbank-jcb-ultimate-uu-dai-den-30-vao-thu-7-chu-nhat-hang-tuan',
+        imageUrl: '',
+      },
+      {
+        id: 'shb-women-day-2026',
+        bank: 'SHB',
+        title: 'Ưu đãi chủ thẻ tín dụng SHB nhân ngày Phụ nữ Việt Nam',
+        publishDate: '2026-10-07',
+        expireDate: '2026-10-31',
+        sourceUrl: 'https://www.shb.com.vn/wp-content/uploads/2026/10/The-le-CTKM-2010-1.pdf',
+        imageUrl: '',
+      },
+      {
+        id: 'shb-school-2026',
+        bank: 'SHB',
+        title: 'Cùng con tựu trường - Sắm đủ, ưu đãi thẻ SHB',
+        publishDate: '2026-08-05',
+        expireDate: '2026-12-31',
+        sourceUrl: 'https://www.shb.com.vn/cung-con-tuu-truong-sam-du-uu-dai-day/',
+        imageUrl: '',
+      },
+      {
+        id: 'seabank-green-sm-2026',
+        bank: 'SeABank',
+        title: 'Ưu đãi thẻ tín dụng Visa SeABank tại Green SM',
+        publishDate: '2026-04-15',
+        expireDate: '2026-08-31',
+        sourceUrl: 'https://seaoffers.seabank.com.vn/uu-dai-the-seabank/chuong-trinh-uu-dai-danh-cho-chu-the-tin-dung-visa-seabank-tai-green-sm.html',
+        imageUrl: '',
+      },
+      {
+        id: 'eximbank-experience-2026',
+        bank: 'Eximbank',
+        title: 'Chi tiêu thẻ tín dụng Eximbank Visa rinh voucher',
+        publishDate: '2026-08-27',
+        expireDate: '2026-12-30',
+        sourceUrl: 'https://eximbank.com.vn/uu-dai-ca-nhan/chi-tieu-thoa-thich-rinh-qua-cuc-dinh-cung-the-tin-dung-eximbank-visa',
+        imageUrl: '',
+      },
+      {
+        id: 'namabank-jcb-chill-2026',
+        bank: 'Nam A Bank',
+        title: 'Take A Break, Take A Deal cùng thẻ Nam A Bank JCB',
+        publishDate: '2026-06-01',
+        expireDate: '2026-12-31',
+        sourceUrl: 'https://www.namabank.com.vn/vi-VN/take-a-break-take-a-deal-nam-a-bank-dam-chat-chill-cung-the-nam-a-bank-jcb',
+        imageUrl: '',
+      },
+      {
+        id: 'namabank-day-double-2026',
+        bank: 'Nam A Bank',
+        title: 'Kèo ngày đôi, quẹt thẻ tín dụng Nam A Bank',
+        publishDate: '2026-04-04',
+        expireDate: '2027-01-01',
+        sourceUrl: 'https://www.namabank.com.vn/vi-VN/keo-ngay-doi-quet-la-hoi-cung-the-tin-dung-nam-a-bank',
+        imageUrl: '',
+      },
+      {
+        id: 'hsbc-liveplus-q4-2026',
+        bank: 'HSBC',
+        title: 'Ưu đãi mở thẻ tín dụng HSBC LiveFree, Cash Back và Live+ quý 4',
+        publishDate: '2026-10-01',
+        expireDate: '2026-12-31',
+        sourceUrl: 'https://www.hsbc.com.vn/content/dam/hsbc/hbvn/documents/vi/credit-cards/tcs-welcome-offer-for-applying-hsbc-liveplus-credit-card-vn.pdf',
+        imageUrl: '',
+      },
+    ];
 }
 
 async function fetchHtml(url) {
@@ -681,6 +785,11 @@ async function main() {
       })),
     );
   }
+
+  const seedEntries = await Promise.all(
+    cardPromotionSeeds().map(enrichEntry),
+  );
+  discovered.push(...seedEntries.filter(isCardPromotion));
 
   if (discovered.length === 0) {
     console.log(
