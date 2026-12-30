@@ -9,14 +9,32 @@ const rawBaseUrl =
 const sources = [
   ['BIDV', 'https://bidv.com.vn/vn/ca-nhan/khuyen-mai/khuyen-mai-the/'],
   ['Vietcombank', 'https://www.vietcombank.com.vn/vi-VN/KHCN/Truy-cap-nhanh/KHCN---Danh-sach-uu-dai'],
+  ['VietinBank', 'https://www.vietinbank.vn/vn/Khuyen-mai/'],
+  ['Agribank', 'https://www.agribank.com.vn/vn/kha-nang-tai-chinh/the/uu-dai-the'],
+  ['MB', 'https://card.mbbank.com.vn/uu-dai'],
+  ['MBV', 'https://www.mbv.com.vn/uu-dai'],
+  ['ACB', 'https://www.acb.com.vn/khuyen-mai'],
   ['VPBank', 'https://www.vpbank.com.vn/uu-dai'],
+  ['TPBank', 'https://tpbank.com.vn/uu-dai'],
   ['MSB', 'https://www.msb.com.vn/ve-chung-toi/tin-tuc-va-su-kien/uu-dai/'],
+  ['HDBank', 'https://hdbank.com.vn/vi/personal/the'],
+  ['SHB', 'https://www.shb.com.vn/khuyen-mai/'],
+  ['OCB', 'https://www.ocb.com.vn/vi/uu-dai'],
+  ['LienVietPostBank', 'https://lienvietpostbank.com.vn/khuyen-mai'],
   ['VIB', 'https://www.vib.com.vn/vn/promotion/'],
   ['Sacombank', 'https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn.html'],
   ['UOB', 'https://www.uob.com.vn/personal/promotions/cards/experiences-you-love.page'],
   ['Techcombank', 'https://techcombank.com/khach-hang-ca-nhan/uu-dai'],
   ['SeABank', 'https://seaoffers.seabank.com.vn/'],
+  ['Eximbank', 'https://eximbank.com.vn/uu-dai'],
+  ['Nam A Bank', 'https://namabank.com.vn/khuyen-mai'],
+  ['Bac A Bank', 'https://www.baca-bank.vn/khuyen-mai'],
   ['PVcomBank', 'https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac'],
+  ['Standard Chartered', 'https://www.sc.com/vn/promotion/'],
+  ['ABBank', 'https://www.abbank.vn/khuyen-mai'],
+  ['Shinhan', 'https://shinhan.com.vn/vi/khuyen-mai/'],
+  ['HSBC', 'https://www.hsbc.com.vn/promotion/'],
+  ['SCB', 'https://www.scb.com.vn/khuyen-mai'],
 ];
 
 const logoByBank = {
@@ -555,51 +573,41 @@ async function main() {
   const discovered = [];
   const sourceHashes = {};
 
-  const sourceResultsPromise = Promise.all(
-    sources.map(async ([bank, sourceUrl]) => {
-      try {
-        const html = await fetchHtml(sourceUrl);
-        const entries =
-          bank === 'BIDV'
-            ? parseBidvPromotions(html, sourceUrl)
-            : bank === 'PVcomBank'
-              ? parsePvcomBankPromotions(html, sourceUrl)
-              : bank === 'MSB'
-                ? parseMsbCardPromotions(html, sourceUrl)
-                : bank === 'Sacombank'
-                  ? await parseSacombankCardPromotions()
-                  : bank === 'Vietcombank'
+  const sourceResults = [];
+  for (const [bank, sourceUrl] of sources) {
+    try {
+      const html = await fetchHtml(sourceUrl);
+      const entries =
+        bank === 'BIDV'
+          ? parseBidvPromotions(html, sourceUrl)
+          : bank === 'PVcomBank'
+            ? parsePvcomBankPromotions(html, sourceUrl)
+            : bank === 'MSB'
+              ? parseMsbCardPromotions(html, sourceUrl)
+              : bank === 'Sacombank'
+                ? await parseSacombankCardPromotions()
+                : bank === 'Vietcombank'
                   ? parseVietcombankCardPromotions(html, sourceUrl)
                   : bank === 'VIB'
-                  ? parseVibCardPromotions(html, sourceUrl)
-                  : bank === 'Techcombank'
-                  ? parseTechcombankCreditCardPromotions(html, sourceUrl)
-              : bank === 'UOB'
-                ? parseUobCardPromotions(html, sourceUrl)
-              : parseGenericPromotions(bank, html, sourceUrl);
-        return {
-          bank,
-          entries: entries.slice(0, 5),
-          hash: require('crypto')
-            .createHash('sha256')
-            .update(html)
-            .digest('hex')
-            .slice(0, 16),
-        };
-      } catch (_) {
-        return { bank, entries: [], hash: '' };
-      }
-    }),
-  );
-  const sourceResults = await Promise.race([
-    sourceResultsPromise,
-    new Promise((resolve) =>
-      setTimeout(
-        () => resolve(sources.map(([bank]) => ({ bank, entries: [], hash: '' }))),
-        45000,
-      ),
-    ),
-  ]);
+                    ? parseVibCardPromotions(html, sourceUrl)
+                    : bank === 'Techcombank'
+                      ? parseTechcombankCreditCardPromotions(html, sourceUrl)
+                      : bank === 'UOB'
+                        ? parseUobCardPromotions(html, sourceUrl)
+                        : parseGenericPromotions(bank, html, sourceUrl);
+      sourceResults.push({
+        bank,
+        entries: entries.slice(0, 5),
+        hash: require('crypto')
+          .createHash('sha256')
+          .update(html)
+          .digest('hex')
+          .slice(0, 16),
+      });
+    } catch (_) {
+      sourceResults.push({ bank, entries: [], hash: '' });
+    }
+  }
 
   for (const result of sourceResults) {
     sourceHashes[result.bank] = result.hash;
@@ -611,13 +619,13 @@ async function main() {
     );
   }
 
-  if (discovered.length < 10) {
+  if (discovered.length === 0) {
     console.log(
       JSON.stringify(
         {
           changed: false,
           total: (catalog.promotions || []).length,
-          reason: 'Insufficient verified promotion entries discovered',
+          reason: 'No verified promotion entries discovered',
         },
         null,
         2,
@@ -662,12 +670,29 @@ async function main() {
     const list = grouped.get(promotion.bank);
     if (list.length < 5) list.push(promotion);
   }
-  for (const list of grouped.values()) {
-    list.sort((a, b) =>
-      b.publishDate.localeCompare(a.publishDate),
-    );
+  for (const bank of [...new Set(sources.map(([name]) => name))]) {
+    if (!grouped.has(bank)) grouped.set(bank, []);
   }
-  const normalized = [...grouped.values()].flat().sort((a, b) =>
+  for (const promotion of catalog.promotions || []) {
+    if (!promotion.bank || promotion.status === 'expired') continue;
+    if (promotion.expireDate && promotion.expireDate < today) continue;
+    if (!grouped.has(promotion.bank)) grouped.set(promotion.bank, []);
+    const list = grouped.get(promotion.bank);
+    if (!list.some((entry) => entry.id === promotion.id) && list.length < 5) {
+      list.push(promotion);
+    }
+  }
+  for (const list of grouped.values()) {
+    list.sort((a, b) => {
+      const dateA = a.publishDate || '';
+      const dateB = b.publishDate || '';
+      return dateB.localeCompare(dateA);
+    });
+  }
+  const normalized = [...grouped.values()]
+    .flat()
+    .filter((promotion) => promotion.bank)
+    .sort((a, b) =>
     a.bank.localeCompare(b.bank, 'vi') ||
     b.publishDate.localeCompare(a.publishDate),
   );
