@@ -40,15 +40,32 @@ const sources = [
 const logoByBank = {
   BIDV: `${rawBaseUrl}assets/icons/banks/bidv.png`,
   Vietcombank: `${rawBaseUrl}assets/icons/banks/vcb.png`,
+  VietinBank: `${rawBaseUrl}assets/icons/banks/vccb.png`,
+  Agribank: `${rawBaseUrl}assets/icons/banks/aca.png`,
   MB: `${rawBaseUrl}assets/icons/banks/mb.png`,
+  MBV: `${rawBaseUrl}assets/icons/banks/mbv.png`,
+  ACB: `${rawBaseUrl}assets/icons/banks/acb.png`,
   VPBank: `${rawBaseUrl}assets/icons/banks/vpb.png`,
+  TPBank: `${rawBaseUrl}assets/icons/banks/tpb.png`,
   MSB: `${rawBaseUrl}assets/icons/banks/msb.png`,
+  HDBank: `${rawBaseUrl}assets/icons/banks/hdb.png`,
+  SHB: `${rawBaseUrl}assets/icons/banks/shb.png`,
+  OCB: `${rawBaseUrl}assets/icons/banks/ocb.png`,
+  LienVietPostBank: `${rawBaseUrl}assets/icons/banks/lpb.png`,
   VIB: `${rawBaseUrl}assets/icons/banks/vib.png`,
   Sacombank: `${rawBaseUrl}assets/icons/banks/stb.png`,
   UOB: `${rawBaseUrl}assets/icons/banks/uob.png`,
   Techcombank: `${rawBaseUrl}assets/icons/banks/tcb.png`,
   SeABank: `${rawBaseUrl}assets/icons/banks/seab.png`,
+  Eximbank: `${rawBaseUrl}assets/icons/banks/eib.png`,
+  'Nam A Bank': `${rawBaseUrl}assets/icons/banks/nab.png`,
+  'Bac A Bank': `${rawBaseUrl}assets/icons/banks/bac_a.png`,
   PVcomBank: `${rawBaseUrl}assets/icons/banks/pvcb.png`,
+  'Standard Chartered': `${rawBaseUrl}assets/icons/banks/scvn.png`,
+  ABBank: `${rawBaseUrl}assets/icons/banks/abb.png`,
+  Shinhan: `${rawBaseUrl}assets/icons/banks/shbvn.png`,
+  HSBC: `${rawBaseUrl}assets/icons/banks/hsbc.png`,
+  SCB: `${rawBaseUrl}assets/icons/banks/scb.png`,
 };
 
 function slug(value) {
@@ -78,6 +95,24 @@ function absoluteUrl(base, value) {
     return new URL(value, base).toString();
   } catch (_) {
     return value;
+  }
+
+  function isCardPromotion(entry) {
+    const combined =
+      `${entry.title || ''} ${entry.sourceUrl || ''} ${entry.category || ''}`.toLowerCase();
+    const hasCardMarker =
+      /(thẻ|credit|card|visa|mastercard|jcb|napas|unionpay|amex|tín dụng|thanh toán)/i.test(
+        combined,
+      );
+    if (
+      /(mở tài khoản|vay mua|vay tiêu dùng|vay vốn|tiết kiệm|trái phiếu|chứng khoán|cho vay|khoản vay)/i.test(
+        combined,
+      ) &&
+      !hasCardMarker
+    ) {
+      return false;
+    }
+    return hasCardMarker;
   }
 }
 
@@ -485,14 +520,21 @@ function parseUobCardPromotions(html, baseUrl) {
 function parseGenericPromotions(bank, html, baseUrl) {
   const entries = [];
   const seen = new Set();
+  const rejectText =
+    /(mở tài khoản|vay (mua|tiêu dùng|vốn)|tiết kiệm|bảo hiểm|trái phiếu|đầu tư|khoản vay|cho vay|mô hình tài chính)/i;
+  const cardText =
+    /(thẻ|credit|card|visa|mastercard|jcb|napas|unionpay|amex|american express|tín dụng|thanh toán)/i;
   const re = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   for (const match of html.matchAll(re)) {
     const sourceUrl = absoluteUrl(baseUrl, match[1]);
     const inner = match[2];
     const title = decodeHtml(inner);
+    const combined = `${title} ${sourceUrl}`;
     if (
       title.length < 14 ||
       seen.has(sourceUrl) ||
+      (rejectText.test(combined) && !cardText.test(combined)) ||
+      !cardText.test(combined) ||
       !/(ưu đãi|khuyến|giảm|hoàn|tặng|voucher|cashback|deal|promotion)/i.test(
         title,
       )
@@ -610,9 +652,15 @@ async function main() {
                       : bank === 'UOB'
                         ? parseUobCardPromotions(html, sourceUrl)
                         : parseGenericPromotions(bank, html, sourceUrl);
+      const cardOnlyEntries = entries
+        .filter(isCardPromotion)
+        .slice(0, 5);
+      const enrichedEntries = await Promise.all(
+        cardOnlyEntries.map(enrichEntry),
+      );
       sourceResults.push({
         bank,
-        entries: entries.slice(0, 5),
+        entries: enrichedEntries,
         hash: require('crypto')
           .createHash('sha256')
           .update(html)
@@ -657,26 +705,35 @@ async function main() {
       ((!entry.publishDate || entry.publishDate <= today) &&
         (!entry.expireDate || entry.expireDate >= today)),
   );
-  for (const entry of refreshableEntries) {
-    const bank = entry.bank || '';
-    let imageUrl = entry.imageUrl || logoByBank[bank] || '';
-    if (imageUrl.startsWith('/')) {
-      try {
-        imageUrl = new URL(imageUrl, entry.sourceUrl).toString();
-      } catch (_) {}
-    }
-    mergedById.set(entry.id, {
-      id: entry.id,
-      bank,
-      title: entry.title,
-      publishDate: entry.publishDate,
-      expireDate: entry.expireDate,
-      sourceUrl: entry.sourceUrl,
-      imageUrl,
-      category: entry.category || 'Thẻ',
-      cardNames: entry.cardNames || [`Thẻ ${bank}`],
-      status: 'active',
-    });
+  for (let start = 0; start < refreshableEntries.length; start += 6) {
+    const batch = refreshableEntries.slice(start, start + 6);
+    await Promise.all(
+      batch.map(async (entry) => {
+        const bank = entry.bank || '';
+        let imageUrl = entry.imageUrl || logoByBank[bank] || '';
+        if (imageUrl && /^https?:\/\//i.test(imageUrl)) {
+          const localImage = await downloadImage(entry.id, imageUrl);
+          if (localImage) imageUrl = localImage;
+        }
+        if (imageUrl.startsWith('/')) {
+          try {
+            imageUrl = new URL(imageUrl, entry.sourceUrl).toString();
+          } catch (_) {}
+        }
+        mergedById.set(entry.id, {
+          id: entry.id,
+          bank,
+          title: entry.title,
+          publishDate: entry.publishDate,
+          expireDate: entry.expireDate,
+          sourceUrl: entry.sourceUrl,
+          imageUrl,
+          category: 'Thẻ',
+          cardNames: entry.cardNames || [`Thẻ ${bank}`],
+          status: 'active',
+        });
+      }),
+    );
   }
 
   const active = [...mergedById.values()].filter((promotion) =>
