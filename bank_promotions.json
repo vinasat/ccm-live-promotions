@@ -1,16 +1,16 @@
 {
-  "version": 38,
-  "updatedAt": "2026-12-30T06:26:17.960Z",
+  "version": 39,
+  "updatedAt": "2026-12-31T06:22:39.067Z",
   "remoteCatalogUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/bank_promotions.json",
   "promotions": [
     {
       "id": "acb-tin-dung-moi-q4-2026",
       "bank": "ACB",
-      "title": "Ưu đãi mở thẻ tín dụng ACB quý 4-2026",
+      "title": "MỞ THẺ TÍN DỤNG MỚI - TÍCH LŨY X3 ĐIỂM ACB REWARDS",
       "publishDate": "2026-09-07",
       "expireDate": "2026-12-31",
       "sourceUrl": "https://acb.com.vn/uu-dai-the/mo-the-tin-dung-moi-tich-luy-x3-diem-acb-rewards",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/icons/banks/acb.png",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/acb-tin-dung-moi-q4-2026.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ ACB"
@@ -192,7 +192,7 @@
       "publishDate": "2026-06-01",
       "expireDate": "2026-12-31",
       "sourceUrl": "https://www.namabank.com.vn/vi-VN/take-a-break-take-a-deal-nam-a-bank-dam-chat-chill-cung-the-nam-a-bank-jcb",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/namabank-jcb-chill-2026.jpg",
+      "imageUrl": "http://www.namabank.com.vn/Data/Sites/1/News/6844/kv.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ Nam A Bank"
@@ -206,7 +206,7 @@
       "publishDate": "2026-04-04",
       "expireDate": "2027-01-01",
       "sourceUrl": "https://www.namabank.com.vn/vi-VN/keo-ngay-doi-quet-la-hoi-cung-the-tin-dung-nam-a-bank",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/namabank-day-double-2026.jpg",
+      "imageUrl": "http://www.namabank.com.vn/Data/Sites/1/News/6730/thumb-(4).jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ Nam A Bank"
@@ -270,34 +270,6 @@
       "status": "active"
     },
     {
-      "id": "pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-tien-nuoc-2",
-      "bank": "PVcomBank",
-      "title": "ƯU ĐÃI DÀNH CHO KHÁCH HÀNG THANH TOÁN HÓA ĐƠN TIỀN NƯỚC | Chương trình khuyến mại | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
-      "publishDate": "2026-11-04",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-danh-cho-khach-hang-thanh-toan-hoa-don-tien-nuoc",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-tien-nuoc-2.png",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ PVcomBank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "pvcb-uu-ai-danh-cho-ai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y-3",
-      "bank": "PVcomBank",
-      "title": "ƯU ĐÃI DÀNH CHO ĐẠI HỌC BÁCH KHOA HÀ NỘI “THANH TOÁN HỌC PHÍ, NHẬN QUÀ NHƯ Ý” | Chương trình khuyến mại | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
-      "publishDate": "2026-08-22",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-danh-cho-dai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-uu-ai-danh-cho-ai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y-3.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ PVcomBank"
-      ],
-      "status": "active"
-    },
-    {
       "id": "pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-ien-evn-4",
       "bank": "PVcomBank",
       "title": "ƯU ĐÃI DÀNH CHO KHÁCH HÀNG THANH TOÁN HÓA ĐƠN ĐIỆN EVN | Chương trình khuyến mại | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
@@ -312,13 +284,41 @@
       "status": "active"
     },
     {
-      "id": "pvcb-mien-phi-loa-ting-ting-nhan-tien-bao-lien-5",
+      "id": "pvcb-1-the-cho-van-trai-nghiem-5",
       "bank": "PVcomBank",
-      "title": "MIỄN PHÍ LOA TING TING, NHẬN TIỀN BÁO LIỀN",
+      "title": "1 THẺ CHO VẠN TRẢI NGHIỆM | Chương trình khuyến mại | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
+      "publishDate": "2025-12-26",
+      "expireDate": "2027-12-31",
+      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/1-the-cho-van-trai-nghiem",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-1-the-cho-van-trai-nghiem-5.png",
+      "category": "Thẻ",
+      "cardNames": [
+        "Thẻ PVcomBank"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-tien-nuoc-2",
+      "bank": "PVcomBank",
+      "title": "Ưu đãi WOW | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
       "publishDate": "",
       "expireDate": "",
-      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/mua-sam/nhan-tien-bao-lien-loa-tingting-mien-phi",
-      "imageUrl": "https://www.pvcombank.com.vn/upload/images/promotions/6oET8xgHQenZknYS--thumb.jpg",
+      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-danh-cho-khach-hang-thanh-toan-hoa-don-tien-nuoc",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-tien-nuoc-2.jpg",
+      "category": "Thẻ",
+      "cardNames": [
+        "Thẻ PVcomBank"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "pvcb-uu-ai-danh-cho-ai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y-3",
+      "bank": "PVcomBank",
+      "title": "Ưu đãi WOW | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
+      "publishDate": "",
+      "expireDate": "",
+      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-danh-cho-dai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-uu-ai-danh-cho-ai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y-3.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ PVcomBank"
@@ -438,13 +438,13 @@
       "status": "active"
     },
     {
-      "id": "seabank-uu-ai-the-seabank-1",
+      "id": "seabank-uu-ai-tra-gop-0-qua-cong-thanh-toan-payoo-5",
       "bank": "SeABank",
-      "title": "Ưu đãi thẻ SeABank",
-      "publishDate": "",
-      "expireDate": "",
-      "sourceUrl": "https://seaoffers.seabank.com.vn/uu-dai-the-seabank/",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/seabank-uu-ai-the-seabank-1.png",
+      "title": "Ưu đãi trả góp 0% qua cổng thanh toán Payoo",
+      "publishDate": "2018-05-17",
+      "expireDate": "2032-14-12",
+      "sourceUrl": "https://seaoffers.seabank.com.vn/uu-dai-tra-gop/uu-dai-tra-gop-0-qua-cong-thanh-toan-payoo.html",
+      "imageUrl": "https://seaoffers.seabank.com.vn/uploaded/Payoo.png",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ SeABank"
@@ -452,13 +452,13 @@
       "status": "active"
     },
     {
-      "id": "seabank-uu-ai-tai-chuoi-khach-san-brg-cho-chu-the-seasoul-5",
+      "id": "seabank-uu-ai-the-seabank-1",
       "bank": "SeABank",
-      "title": "ƯU ĐÃI TẠI CHUỖI KHÁCH SẠN BRG CHO CHỦ THẺ SEASOUL",
+      "title": "Ưu đãi thẻ SeABank",
       "publishDate": "",
-      "expireDate": "2026-31-12",
-      "sourceUrl": "https://seaoffers.seabank.com.vn/uu-dai-the-seabank/uu-dai-tai-chuoi-khach-san-brg-cho-chu-the-seasoul.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/seabank-uu-ai-tai-chuoi-khach-san-brg-cho-chu-the-seasoul-5.png",
+      "expireDate": "",
+      "sourceUrl": "https://seaoffers.seabank.com.vn/uu-dai-the-seabank/",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/seabank-uu-ai-the-seabank-1.png",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ SeABank"
@@ -762,28 +762,28 @@
   ],
   "sourceHashes": {
     "BIDV": "",
-    "Vietcombank": "ef60cd052771a027",
+    "Vietcombank": "cd73c065287e7949",
     "VietinBank": "",
-    "Agribank": "0e47ae81435b6e70",
+    "Agribank": "5ef0179ed6a657d4",
     "MB": "",
     "MBV": "",
-    "ACB": "ed4e122ac807bc8e",
+    "ACB": "83b5311989e87771",
     "VPBank": "8142a6dd25c2cc8b",
     "TPBank": "",
-    "MSB": "afa3b31a9de68d54",
+    "MSB": "ff78435851600af1",
     "HDBank": "",
     "SHB": "",
     "OCB": "532d7bdf770c8cf9",
     "LienVietPostBank": "",
-    "VIB": "89a429c5201a7c3c",
+    "VIB": "49df7126c932df65",
     "Sacombank": "803783a30c403ca2",
     "UOB": "29b4602a2bae5cc5",
     "Techcombank": "29cb259455b68269",
-    "SeABank": "9d2898c7223165fe",
+    "SeABank": "bd294a3dc67f7bc2",
     "Eximbank": "",
-    "Nam A Bank": "86bcba6ac2944ef6",
+    "Nam A Bank": "6cdb9c8d1d3b0263",
     "Bac A Bank": "",
-    "PVcomBank": "5e050840d3f03263",
+    "PVcomBank": "59bb10a34f3862be",
     "Standard Chartered": "",
     "ABBank": "",
     "Shinhan": "",
