@@ -1,6 +1,6 @@
 {
-  "version": 39,
-  "updatedAt": "2026-12-31T06:22:39.067Z",
+  "version": 40,
+  "updatedAt": "2027-01-01T06:56:42.208Z",
   "remoteCatalogUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/bank_promotions.json",
   "promotions": [
     {
@@ -8,7 +8,7 @@
       "bank": "ACB",
       "title": "MỞ THẺ TÍN DỤNG MỚI - TÍCH LŨY X3 ĐIỂM ACB REWARDS",
       "publishDate": "2026-09-07",
-      "expireDate": "2026-12-31",
+      "expireDate": "2027-02-04",
       "sourceUrl": "https://acb.com.vn/uu-dai-the/mo-the-tin-dung-moi-tich-luy-x3-diem-acb-rewards",
       "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/acb-tin-dung-moi-q4-2026.jpg",
       "category": "Thẻ",
@@ -74,20 +74,6 @@
       "status": "active"
     },
     {
-      "id": "bidv-trip",
-      "bank": "BIDV",
-      "title": "Giảm đến 14% đặt dịch vụ tại Trip.com cùng thẻ BIDV JCB",
-      "publishDate": "2026-05-16",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://bidv.com.vn/bidv/ca-nhan/khuyen-mai/dich-vu-the/uu-dai-jcb-trip",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/promotion-05.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ BIDV"
-      ],
-      "status": "active"
-    },
-    {
       "id": "hdbank-jcb-ultimate-2026",
       "bank": "HDBank",
       "title": "THẺ HDBANK JCB ULTIMATE ƯU ĐÃI ĐẾN 30% VÀO THỨ 7, CHỦ NHẬT HÀNG TUẦN | HDBank",
@@ -98,20 +84,6 @@
       "category": "Thẻ",
       "cardNames": [
         "Thẻ HDBank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "mb-viettel-store",
-      "bank": "MB",
-      "title": "Giảm ngay đến 500K khi mua hàng tại Viettel Store bằng thẻ MB",
-      "publishDate": "2026-07-01",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.mbbank.com.vn/ca-nhan/khach-hang-ca-nhan/uu-dai/the/giam-ngay-den-500k-khi-mua-hang-tai-viettel-store-bang-the-mb-2026-6-24-14-2-11",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/mb-viettel-store.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ MB"
       ],
       "status": "active"
     },
@@ -140,62 +112,6 @@
       "category": "Thẻ",
       "cardNames": [
         "Thẻ MSB"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "msb-aeon",
-      "bank": "MSB",
-      "title": "Giảm tại Aeon Mall khi thanh toán TAP & PAY bằng thẻ MSB",
-      "publishDate": "2026-11-20",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.msb.com.vn/ve-chung-toi/tin-tuc-va-su-kien/uu-dai/giam-ngay-100-000-dong-khi-thanh-toan-tap-pay-bang-the-tin-dung-msb-mastercard-tai-aeon-mall/",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/msb-aeon-tap-pay.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ MSB"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "msb-alipay",
-      "bank": "MSB",
-      "title": "Ưu đãi Mastercard x Alipay - Liên kết ví để nhận coupon RMB 30",
-      "publishDate": "2026-10-15",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.msb.com.vn/ve-chung-toi/tin-tuc-va-su-kien/uu-dai/uu-dai-mastercard-x-alipay-lien-ket-vi-de-nhan-coupon-rmb-30-2/",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/msb-alipay.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ MSB Mastercard"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "msb-klook-apple-pay",
-      "bank": "MSB",
-      "title": "Tặng voucher 300.000 VNĐ khi thanh toán Klook qua Apple Pay bằng thẻ Visa",
-      "publishDate": "2026-04-06",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.msb.com.vn/ve-chung-toi/tin-tuc-va-su-kien/uu-dai/tang-voucher-300-000-vnd-khi-thanh-toan-don-hang-tu-2-trieu-dong-qua-apple-pay-bang-the-visa/",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/msb-klook-apple-pay.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ MSB Visa"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "namabank-jcb-chill-2026",
-      "bank": "Nam A Bank",
-      "title": "TAKE A BREAK, TAKE A DEAL, NAM A BANK ĐẬM CHẤT CHILL CÙNG THẺ NAM A BANK JCB",
-      "publishDate": "2026-06-01",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.namabank.com.vn/vi-VN/take-a-break-take-a-deal-nam-a-bank-dam-chat-chill-cung-the-nam-a-bank-jcb",
-      "imageUrl": "http://www.namabank.com.vn/Data/Sites/1/News/6844/kv.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Nam A Bank"
       ],
       "status": "active"
     },
@@ -270,6 +186,20 @@
       "status": "active"
     },
     {
+      "id": "pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-ien-evn-2",
+      "bank": "PVcomBank",
+      "title": "ƯU ĐÃI DÀNH CHO KHÁCH HÀNG THANH TOÁN HÓA ĐƠN ĐIỆN EVN | Chương trình khuyến mại | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
+      "publishDate": "2026-04-12",
+      "expireDate": "2027-04-11",
+      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-khach-hang-thanh-toan-hoa-don-evn",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-ien-evn-2.png",
+      "category": "Thẻ",
+      "cardNames": [
+        "Thẻ PVcomBank"
+      ],
+      "status": "active"
+    },
+    {
       "id": "pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-ien-evn-4",
       "bank": "PVcomBank",
       "title": "ƯU ĐÃI DÀNH CHO KHÁCH HÀNG THANH TOÁN HÓA ĐƠN ĐIỆN EVN | Chương trình khuyến mại | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
@@ -277,6 +207,20 @@
       "expireDate": "2027-04-11",
       "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-khach-hang-thanh-toan-hoa-don-evn",
       "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-ien-evn-4.png",
+      "category": "Thẻ",
+      "cardNames": [
+        "Thẻ PVcomBank"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "pvcb-1-the-cho-van-trai-nghiem-3",
+      "bank": "PVcomBank",
+      "title": "1 THẺ CHO VẠN TRẢI NGHIỆM | Chương trình khuyến mại | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
+      "publishDate": "2025-12-26",
+      "expireDate": "2027-12-31",
+      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/1-the-cho-van-trai-nghiem",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-1-the-cho-van-trai-nghiem-3.png",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ PVcomBank"
@@ -298,41 +242,13 @@
       "status": "active"
     },
     {
-      "id": "pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-tien-nuoc-2",
-      "bank": "PVcomBank",
-      "title": "Ưu đãi WOW | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
-      "publishDate": "",
-      "expireDate": "",
-      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-danh-cho-khach-hang-thanh-toan-hoa-don-tien-nuoc",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-uu-ai-danh-cho-khach-hang-thanh-toan-hoa-on-tien-nuoc-2.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ PVcomBank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "pvcb-uu-ai-danh-cho-ai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y-3",
-      "bank": "PVcomBank",
-      "title": "Ưu đãi WOW | Ngân hàng TMCP Đại Chúng Việt Nam - PVcomBank",
-      "publishDate": "",
-      "expireDate": "",
-      "sourceUrl": "https://www.pvcombank.com.vn/khuyen-mai/uu-dai-khac/the/uu-dai-danh-cho-dai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/pvcb-uu-ai-danh-cho-ai-hoc-bach-khoa-ha-noi-thanh-toan-hoc-phi-nhan-qua-nhu-y-3.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ PVcomBank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "sac-santa-phat-qua-the-tung-deal-chat-1",
+      "id": "sac-santa-phat-qua-the-tung-deal-chat-2",
       "bank": "Sacombank",
       "title": "Santa phát quà – Thẻ tung deal chất",
       "publishDate": "2026-12-24",
-      "expireDate": "2026-12-31",
+      "expireDate": "2027-01-01",
       "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/santa-phat-qua-the-tung-deal-chat.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-santa-phat-qua-the-tung-deal-chat-1.jpg",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-santa-phat-qua-the-tung-deal-chat-2.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ Sacombank"
@@ -340,13 +256,13 @@
       "status": "active"
     },
     {
-      "id": "sac-12-12-cham-the-ngay-oi-noi-dai-deal-khung-5",
+      "id": "sac-12-12-cham-the-ngay-oi-noi-dai-deal-khung-3",
       "bank": "Sacombank",
       "title": "12.12 - Chạm Thẻ Ngày Đôi – Nối Dài Deal Khủng",
       "publishDate": "2026-12-10",
-      "expireDate": "2026-12-31",
+      "expireDate": "2027-01-01",
       "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/cham-the-ngay-doi-noi-dai-deal-khung.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-12-12-cham-the-ngay-oi-noi-dai-deal-khung-5.jpg",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-12-12-cham-the-ngay-oi-noi-dai-deal-khung-3.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ Sacombank"
@@ -354,13 +270,13 @@
       "status": "active"
     },
     {
-      "id": "sac-uu-ai-hoan-tien-danh-cho-chu-the-tin-dung-napas-9",
+      "id": "sac-uu-ai-hoan-tien-danh-cho-chu-the-tin-dung-napas-7",
       "bank": "Sacombank",
       "title": "Ưu đãi hoàn tiền dành cho chủ thẻ tín dụng Napas",
       "publishDate": "2026-09-28",
-      "expireDate": "2026-12-31",
+      "expireDate": "2027-01-01",
       "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/uu-dai-hoan-tien-danh-cho-chu-the-tin-dung-napas.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-uu-ai-hoan-tien-danh-cho-chu-the-tin-dung-napas-9.jpg",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-uu-ai-hoan-tien-danh-cho-chu-the-tin-dung-napas-7.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ Sacombank"
@@ -368,13 +284,13 @@
       "status": "active"
     },
     {
-      "id": "sac-the-come-back-hoan-cuc-oach-12",
+      "id": "sac-the-come-back-hoan-cuc-oach-10",
       "bank": "Sacombank",
       "title": "Thẻ “Come Back” – Hoàn Cực “Oách”",
       "publishDate": "2026-09-03",
-      "expireDate": "2026-12-31",
+      "expireDate": "2027-01-01",
       "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/the-come-back-hoan-cuc-oach-dot-2.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-the-come-back-hoan-cuc-oach-12.jpg",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-the-come-back-hoan-cuc-oach-10.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ Sacombank"
@@ -382,13 +298,13 @@
       "status": "active"
     },
     {
-      "id": "sac-tien-phong-ket-noi-thanh-toan-ong-hanh-trai-nghiem-giao-thong-xanh-3",
+      "id": "sac-tien-phong-ket-noi-thanh-toan-ong-hanh-trai-nghiem-giao-thong-xanh-1",
       "bank": "Sacombank",
       "title": "Tiên phong kết nối thanh toán – Đồng hành trải nghiệm Giao Thông Xanh",
       "publishDate": "2025-04-11",
-      "expireDate": "2026-12-31",
+      "expireDate": "2027-01-01",
       "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/tien-phong-ket-noi-thanh-toan-dong-hanh-trai-nghiem-giao-thong-xanh.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-tien-phong-ket-noi-thanh-toan-ong-hanh-trai-nghiem-giao-thong-xanh-3.jpg",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-tien-phong-ket-noi-thanh-toan-ong-hanh-trai-nghiem-giao-thong-xanh-1.jpg",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ Sacombank"
@@ -396,13 +312,13 @@
       "status": "active"
     },
     {
-      "id": "seabank-chuong-trinh-uu-ai-shopeefood-danh-cho-chu-the-tin-dung-quoc-te-seabank-3",
+      "id": "seabank-uu-ai-tra-gop-0-qua-cong-thanh-toan-mpos-4",
       "bank": "SeABank",
-      "title": "Chương trình ưu đãi ShopeeFood dành cho chủ thẻ tín dụng quốc tế SeABank",
-      "publishDate": "2026-11-20",
-      "expireDate": "2026-31-12",
-      "sourceUrl": "https://seaoffers.seabank.com.vn/mua-sam/chuong-trinh-uu-dai-shopeefood-danh-cho-chu-the-tin-dung-quoc-te-seabank.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/seabank-chuong-trinh-uu-ai-shopeefood-danh-cho-chu-the-tin-dung-quoc-te-seabank-.png",
+      "title": "Ưu đãi trả góp 0% qua cổng thanh toán mPOS",
+      "publishDate": "2020-10-01",
+      "expireDate": "2033-24-01",
+      "sourceUrl": "https://seaoffers.seabank.com.vn/uu-dai-tra-gop/uu-dai-tra-gop-0-qua-cong-thanh-toan-mpos.html",
+      "imageUrl": "https://seaoffers.seabank.com.vn/uploaded/Mpos.png",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ SeABank"
@@ -410,27 +326,13 @@
       "status": "active"
     },
     {
-      "id": "seabank-chuong-trinh-khuyen-khich-khach-hang-chi-tieu-the-tin-dung-quoc-te-seabank-2",
+      "id": "seabank-uu-ai-tra-gop-0-qua-cong-thanh-toan-payoo-3",
       "bank": "SeABank",
-      "title": "CHƯƠNG TRÌNH KHUYẾN KHÍCH KHÁCH HÀNG CHI TIÊU THẺ TÍN DỤNG QUỐC TẾ SEABANK",
-      "publishDate": "2026-09-01",
-      "expireDate": "2026-30-11",
-      "sourceUrl": "https://seaoffers.seabank.com.vn/uu-dai-the-seabank/chuong-trinh-khuyen-khich-khach-hang-chi-tieu-the-tin-dung-quoc-te-seabank.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/seabank-chuong-trinh-khuyen-khich-khach-hang-chi-tieu-the-tin-dung-quoc-te-seaba.png",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ SeABank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "seabank-chuong-trinh-uu-ai-cho-chu-the-seabank-su-dung-dich-vu-tai-khach-san-the-theodor-4",
-      "bank": "SeABank",
-      "title": "Chương trình ưu đãi cho chủ thẻ SeABank sử dụng dịch vụ tại khách sạn The Theodore Hanoi",
-      "publishDate": "2026-08-14",
-      "expireDate": "2026-31-12",
-      "sourceUrl": "https://seaoffers.seabank.com.vn/khach-san/chuong-trinh-uu-dai-cho-chu-the-seatravel-va-seasoul-su-dung-dich-vu-tai-khach-san-the-theodore-hanoi.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/seabank-chuong-trinh-uu-ai-cho-chu-the-seabank-su-dung-dich-vu-tai-khach-san-the.jpg",
+      "title": "Ưu đãi trả góp 0% qua cổng thanh toán Payoo",
+      "publishDate": "2018-05-17",
+      "expireDate": "2032-14-12",
+      "sourceUrl": "https://seaoffers.seabank.com.vn/uu-dai-tra-gop/uu-dai-tra-gop-0-qua-cong-thanh-toan-payoo.html",
+      "imageUrl": "https://seaoffers.seabank.com.vn/uploaded/Payoo.png",
       "category": "Thẻ",
       "cardNames": [
         "Thẻ SeABank"
@@ -466,44 +368,16 @@
       "status": "active"
     },
     {
-      "id": "shb-school-2026",
-      "bank": "SHB",
-      "title": "Cùng con tựu trường - Sắm đủ, ưu đãi thẻ SHB",
-      "publishDate": "2026-08-05",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.shb.com.vn/cung-con-tuu-truong-sam-du-uu-dai-day/",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/icons/banks/shb.png",
+      "id": "seabank-uu-ai-tra-gop-0-qua-cong-thanh-toan-bao-kim-5",
+      "bank": "SeABank",
+      "title": "Ưu đãi trả góp 0% qua cổng thanh toán Bảo Kim",
+      "publishDate": "",
+      "expireDate": "2027-30-05",
+      "sourceUrl": "https://seaoffers.seabank.com.vn/uu-dai-tra-gop/uu-dai-tra-gop-0-qua-cong-thanh-toan-bao-kim.html",
+      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/seabank-uu-ai-tra-gop-0-qua-cong-thanh-toan-bao-kim-5.png",
       "category": "Thẻ",
       "cardNames": [
-        "Thẻ SHB"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "tech-dine-save",
-      "bank": "Techcombank",
-      "title": "Ăn ngon – Giá gọn với thẻ Visa Techcombank",
-      "publishDate": "2026-08-31",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://techcombank.com/khach-hang-ca-nhan/uu-dai/an-ngon-gia-gon-voi-the-visa-techcombank",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/techcombank-visa-dine-save.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Techcombank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "tech-world",
-      "bank": "Techcombank",
-      "title": "Ưu đãi mua sắm & ẩm thực tại Trung Quốc, Đài Loan, Hong Kong",
-      "publishDate": "2026-04-24",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://techcombank.com/khach-hang-ca-nhan/uu-dai/uu-dai-cung-the-techcombank-cho-mua-sam-an-uong-tai-trung-quoc-dai-loan-hong-kong",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/techcombank-visa-world.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Techcombank"
+        "Thẻ SeABank"
       ],
       "status": "active"
     },
@@ -592,48 +466,6 @@
       "status": "active"
     },
     {
-      "id": "vib-free-annual-fee-2026",
-      "bank": "VIB",
-      "title": "Miễn phí thường niên, hoàn phí hội viên khi mở mới thẻ tín dụng VIB",
-      "publishDate": "2026-10-01",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.vib.com.vn/vn/promotion/details/mien-phi-thuong-nien-hoan-phi-hoi-vien-khi-mo-moi-the-tin-dung-vib-q4-2026",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/cards/vib_visa_platinum_maxcard.png",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ VIB"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "vib-shopee-2026",
-      "bank": "VIB",
-      "title": "Giảm 20% khi mua sắm trên Shopee 2026 bằng thẻ tín dụng VIB",
-      "publishDate": "2026-04-06",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.vib.com.vn/vn/promotion/details/giam-20-phan-tram-khi-mua-sam-tren-shopee-2026-bang-the-tin-dung-vib",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/cards/vib_visa_platinum_familylink.png",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ VIB"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "vib-shopee-mastercard",
-      "bank": "VIB",
-      "title": "Shopee Vietnam - Voucher dành cho chủ thẻ Mastercard VIB",
-      "publishDate": "2026-01-01",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.vib.com.vn/vn/promotion/vib-world/detail?promotionId=4394465&name=Shopee-Vietnam---Mastercard",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/cards/vib_mastercard_platinum_cashback.png",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ VIB Mastercard"
-      ],
-      "status": "active"
-    },
-    {
       "id": "vcb-fpt-shop",
       "bank": "Vietcombank",
       "title": "Ưu đãi tới 1,5 triệu đồng tại FPT Shop cùng thẻ Vietcombank Visa",
@@ -676,34 +508,6 @@
       "status": "active"
     },
     {
-      "id": "vcb-evergreen",
-      "bank": "Vietcombank",
-      "title": "Ưu đãi bất tận cùng thẻ Vietcombank Visa",
-      "publishDate": "2026-08-31",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.vietcombank.com.vn/vi-VN/KHCN/Truy-cap-nhanh/KHCN---Danh-sach-uu-dai/2026_Uu-dai-Evergreen",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/vcb-evergreen.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Vietcombank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "vcb-crossborder",
-      "bank": "Vietcombank",
-      "title": "Du lịch muôn nơi – Vui cực đỉnh cùng Vietcombank Visa",
-      "publishDate": "2026-08-27",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.vietcombank.com.vn/vi-VN/KHCN/Truy-cap-nhanh/KHCN---Danh-sach-uu-dai/KHCN---2608---Visa-Crossborder",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/vcb-crossborder.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Vietcombank"
-      ],
-      "status": "active"
-    },
-    {
       "id": "vpbank-mastercard-experience",
       "bank": "VPBank",
       "title": "Gói trọn ưu đãi, chạm mọi trải nghiệm cùng VPBank Mastercard",
@@ -730,60 +534,32 @@
         "Thẻ VPBank"
       ],
       "status": "active"
-    },
-    {
-      "id": "vpbank-mastercard",
-      "bank": "VPBank",
-      "title": "VPBank Mastercard: Chạm nhanh gọn, trọn ưu đãi",
-      "publishDate": "2026-09-07",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.vpbank.com.vn/uu-dai/retail/for-cardholder-promotion-category/other/vpbank-mastercard-cham-nhanh-gon-tron-uu-dai",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/icons/banks/vpb.png",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ VPBank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "vpbank-be",
-      "bank": "VPBank",
-      "title": "Tận hưởng trọn vẹn hành trình cùng thẻ VPBank trên Be",
-      "publishDate": "2026-08-20",
-      "expireDate": "2026-12-31",
-      "sourceUrl": "https://www.vpbank.com.vn/uu-dai/retail/for-cardholder-promotion-category/exclusive/tan-huong-tron-ven-moi-hanh-trinh-cung-the-tin-dung-vpbank-tren-be",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/vpbank-be.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ VPBank"
-      ],
-      "status": "active"
     }
   ],
   "sourceHashes": {
     "BIDV": "",
-    "Vietcombank": "cd73c065287e7949",
+    "Vietcombank": "e7bf228385843061",
     "VietinBank": "",
-    "Agribank": "5ef0179ed6a657d4",
+    "Agribank": "e84f63ccc0e0dd44",
     "MB": "",
     "MBV": "",
-    "ACB": "83b5311989e87771",
+    "ACB": "291114adb7936bd8",
     "VPBank": "8142a6dd25c2cc8b",
     "TPBank": "",
-    "MSB": "ff78435851600af1",
+    "MSB": "6560a7435f684063",
     "HDBank": "",
     "SHB": "",
-    "OCB": "532d7bdf770c8cf9",
+    "OCB": "ff1d29ecda158fdf",
     "LienVietPostBank": "",
-    "VIB": "49df7126c932df65",
-    "Sacombank": "803783a30c403ca2",
+    "VIB": "89a429c5201a7c3c",
+    "Sacombank": "7a497a26e8a97c17",
     "UOB": "29b4602a2bae5cc5",
-    "Techcombank": "29cb259455b68269",
-    "SeABank": "bd294a3dc67f7bc2",
+    "Techcombank": "bb1c4ed55709268a",
+    "SeABank": "25bbe771b97d9896",
     "Eximbank": "",
-    "Nam A Bank": "6cdb9c8d1d3b0263",
+    "Nam A Bank": "90c9c2581274ed72",
     "Bac A Bank": "",
-    "PVcomBank": "59bb10a34f3862be",
+    "PVcomBank": "956ea1be5f65f5af",
     "Standard Chartered": "",
     "ABBank": "",
     "Shinhan": "",
