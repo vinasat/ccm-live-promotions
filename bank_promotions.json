@@ -1,6 +1,6 @@
 {
-  "version": 40,
-  "updatedAt": "2027-01-01T06:56:42.208Z",
+  "version": 41,
+  "updatedAt": "2027-01-02T06:13:13.458Z",
   "remoteCatalogUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/bank_promotions.json",
   "promotions": [
     {
@@ -116,20 +116,6 @@
       "status": "active"
     },
     {
-      "id": "namabank-day-double-2026",
-      "bank": "Nam A Bank",
-      "title": "KÈO NGÀY ĐÔI, QUẸT LÀ HỜI CÙNG THẺ TÍN DỤNG NAM A BANK",
-      "publishDate": "2026-04-04",
-      "expireDate": "2027-01-01",
-      "sourceUrl": "https://www.namabank.com.vn/vi-VN/keo-ngay-doi-quet-la-hoi-cung-the-tin-dung-nam-a-bank",
-      "imageUrl": "http://www.namabank.com.vn/Data/Sites/1/News/6730/thumb-(4).jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Nam A Bank"
-      ],
-      "status": "active"
-    },
-    {
       "id": "nam-a-bank-chuong-trinh-uu-ai-ac-thu-danh-cho-khach-hang-doanh-nghiep-gui-hang-hoa-tai-kho--1",
       "bank": "Nam A Bank",
       "title": "CHƯƠNG TRÌNH ƯU ĐÃI ĐẶC THÙ DÀNH CHO KHÁCH HÀNG DOANH NGHIỆP GỬI HÀNG HÓA TẠI KHO NECS",
@@ -238,76 +224,6 @@
       "category": "Thẻ",
       "cardNames": [
         "Thẻ PVcomBank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "sac-santa-phat-qua-the-tung-deal-chat-2",
-      "bank": "Sacombank",
-      "title": "Santa phát quà – Thẻ tung deal chất",
-      "publishDate": "2026-12-24",
-      "expireDate": "2027-01-01",
-      "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/santa-phat-qua-the-tung-deal-chat.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-santa-phat-qua-the-tung-deal-chat-2.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Sacombank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "sac-12-12-cham-the-ngay-oi-noi-dai-deal-khung-3",
-      "bank": "Sacombank",
-      "title": "12.12 - Chạm Thẻ Ngày Đôi – Nối Dài Deal Khủng",
-      "publishDate": "2026-12-10",
-      "expireDate": "2027-01-01",
-      "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/cham-the-ngay-doi-noi-dai-deal-khung.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-12-12-cham-the-ngay-oi-noi-dai-deal-khung-3.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Sacombank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "sac-uu-ai-hoan-tien-danh-cho-chu-the-tin-dung-napas-7",
-      "bank": "Sacombank",
-      "title": "Ưu đãi hoàn tiền dành cho chủ thẻ tín dụng Napas",
-      "publishDate": "2026-09-28",
-      "expireDate": "2027-01-01",
-      "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/uu-dai-hoan-tien-danh-cho-chu-the-tin-dung-napas.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-uu-ai-hoan-tien-danh-cho-chu-the-tin-dung-napas-7.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Sacombank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "sac-the-come-back-hoan-cuc-oach-10",
-      "bank": "Sacombank",
-      "title": "Thẻ “Come Back” – Hoàn Cực “Oách”",
-      "publishDate": "2026-09-03",
-      "expireDate": "2027-01-01",
-      "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/the-come-back-hoan-cuc-oach-dot-2.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-the-come-back-hoan-cuc-oach-10.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Sacombank"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "sac-tien-phong-ket-noi-thanh-toan-ong-hanh-trai-nghiem-giao-thong-xanh-1",
-      "bank": "Sacombank",
-      "title": "Tiên phong kết nối thanh toán – Đồng hành trải nghiệm Giao Thông Xanh",
-      "publishDate": "2025-04-11",
-      "expireDate": "2027-01-01",
-      "sourceUrl": "https://www.sacombank.com.vn/trang-chu/khuyen-mai/khcn/chuong-trinh-uu-dai/tien-phong-ket-noi-thanh-toan-dong-hanh-trai-nghiem-giao-thong-xanh.html",
-      "imageUrl": "https://raw.githubusercontent.com/vinasat/ccm-live-promotions/main/assets/images/sac-tien-phong-ket-noi-thanh-toan-ong-hanh-trai-nghiem-giao-thong-xanh-1.jpg",
-      "category": "Thẻ",
-      "cardNames": [
-        "Thẻ Sacombank"
       ],
       "status": "active"
     },
@@ -538,28 +454,28 @@
   ],
   "sourceHashes": {
     "BIDV": "",
-    "Vietcombank": "e7bf228385843061",
+    "Vietcombank": "289edb067d100f2b",
     "VietinBank": "",
-    "Agribank": "e84f63ccc0e0dd44",
+    "Agribank": "d46b89f4ac2242d0",
     "MB": "",
     "MBV": "",
-    "ACB": "291114adb7936bd8",
+    "ACB": "a477457dc0cfdb50",
     "VPBank": "8142a6dd25c2cc8b",
     "TPBank": "",
-    "MSB": "6560a7435f684063",
+    "MSB": "6ef04b6802b00fd7",
     "HDBank": "",
     "SHB": "",
-    "OCB": "ff1d29ecda158fdf",
+    "OCB": "532d7bdf770c8cf9",
     "LienVietPostBank": "",
-    "VIB": "89a429c5201a7c3c",
-    "Sacombank": "7a497a26e8a97c17",
+    "VIB": "49df7126c932df65",
+    "Sacombank": "7946f6bc09183a6a",
     "UOB": "29b4602a2bae5cc5",
     "Techcombank": "bb1c4ed55709268a",
-    "SeABank": "25bbe771b97d9896",
+    "SeABank": "d3a16da99eb4fdf1",
     "Eximbank": "",
-    "Nam A Bank": "90c9c2581274ed72",
+    "Nam A Bank": "bd976f345f41bbd0",
     "Bac A Bank": "",
-    "PVcomBank": "956ea1be5f65f5af",
+    "PVcomBank": "3def8d0586aa9afa",
     "Standard Chartered": "",
     "ABBank": "",
     "Shinhan": "",
